@@ -21,7 +21,7 @@ function BulkMail() {
 
     try {
       setLoading(true);
-      const response = await axios.post("http://localhost:5000/api/emails/send",
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/emails/send`,
         {
           subject,
           body,

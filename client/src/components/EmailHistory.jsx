@@ -8,7 +8,7 @@ function EmailHistory() {
 
   const fetchHistory = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/emails/history");
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/emails/history`);
       setEmails(response.data.emails);
     } catch (error) {
       console.log("Error fetching email history:", error);
