@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { Trash2 } from "lucide-react";
 
 function EmailHistory() {
   const [emails, setEmails] = useState([]);
@@ -14,6 +15,28 @@ function EmailHistory() {
       console.log("Error fetching email history:", error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this email?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      const res = await axios.delete(
+        `${import.meta.env.VITE_API_URL}/api/emails/${id}`
+      );
+      alert(res.data.message);
+
+      // Remove deleted email from the screen
+      setEmails((prevEmails) =>
+        prevEmails.filter((email) => email._id !== id)
+      );
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to delete email");
     }
   };
 
@@ -47,10 +70,18 @@ function EmailHistory() {
                 {email.body}
               </p>
 
-              <p className="text-sm mt-2">
-                <strong>Recipients:</strong>{" "}
-                {email.recipients.join(", ")}
-              </p>
+              <div className="flex justify-between items-center mt-2">
+                <p className="text-sm">
+                  <strong>Recipients:</strong>{" "}
+                  {email.recipients.join(", ")}
+                </p>
+
+                <button onClick={() => handleDelete(email._id)} 
+                  className="text-red-500 hover:text-red-700 ml-4"
+                  title="Delete email">
+                  <Trash2 size={20} />
+                </button>
+              </div>
 
               <p className="text-sm mt-2">
                 <strong>Status:</strong>{" "}
@@ -71,4 +102,3 @@ function EmailHistory() {
 }
 
 export default EmailHistory;
-    
