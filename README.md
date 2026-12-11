@@ -1,14 +1,16 @@
 # Bulk Mail Application
 
-A simple Bulk Mail Application built using the MERN stack. It allows users to send emails to multiple recipients and view their email sending history.
+A simple Bulk Mail Application built using the MERN stack. It allows users to send emails to multiple recipients, view email history, and delete email records.
 
 ## Features
 
 - Send emails to multiple recipients.
-- Enter email subject and message.
+- Add email subject and message.
 - View email sending history.
 - Track email status (Sent / Failed).
+- Delete email history.
 - Store email records in MongoDB.
+- Display success and error alerts.
 
 ## Technologies Used
 
@@ -17,6 +19,7 @@ A simple Bulk Mail Application built using the MERN stack. It allows users to se
 - Vite
 - Tailwind CSS
 - Axios
+- Lucide React
 
 **Backend:**
 - Node.js
@@ -28,36 +31,27 @@ A simple Bulk Mail Application built using the MERN stack. It allows users to se
 ## Project Structure
 
 ```text
-bulk-mail/
+bulk_mail/
 ├── client/       # React frontend
 └── server/       # Node.js backend
 ```
 
-## Installation and Setup
+## Installation
 
-1. Clone the repository:
+Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/sathish-code-stack/bulk_mail.git
 ```
 
-2. Install frontend dependencies:
+### Backend Setup
 
 ```bash
-cd client
+cd server
 npm install
 ```
 
-3. Install backend dependencies:
-
-```bash
-cd ../server
-npm install
-```
-
-4. Create `.env` files with the required environment variables.
-
-**Backend (`server/.env`):**
+Create a `.env` file inside the server folder:
 
 ```env
 PORT=5000
@@ -66,29 +60,34 @@ EMAIL_USER=your_gmail_address
 EMAIL_PASS=your_gmail_app_password
 ```
 
-**Frontend (`client/.env.local`):**
+Start the backend:
+
+```bash
+npm run dev
+```
+
+### Frontend Setup
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+```
+
+Create a `.env.local` file inside the client folder:
 
 ```env
 VITE_API_URL=http://localhost:5000
 ```
 
-## Run the Application
-
-Start the backend:
+Start the frontend:
 
 ```bash
-cd server
 npm run dev
 ```
 
-Start the frontend in another terminal:
-
-```bash
-cd client
-npm run dev
-```
-
-Open the local URL shown by Vite in your browser.
+Open the local URL provided by Vite in your browser.
 
 ## Live Demo
 
@@ -96,4 +95,4 @@ https://bulk-mail-frontend-pi.vercel.app
 
 ## Author
 
-Created as a MERN Stack project to practice email integration, API handling, and database operations.
+Created by Sathish as a MERN Stack project to practice React, REST APIs, MongoDB integration, and email sending using Nodemailer.
