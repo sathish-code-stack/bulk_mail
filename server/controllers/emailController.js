@@ -1,0 +1,72 @@
+import Email from "../models/Email.js";
+import transporter from "../config/mail.js";
+
+export const sendEmail = async (req, res) => {
+  try {
+    const { subject, body, recipients } = req.body;
+    if (
+      !subject ||
+      !body ||
+      !Array.isArray(recipients) ||
+      recipients.length === 0
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide subject, body and recipients",
+      });
+    }
+
+    const emailRecord = await Email.create({
+      subject,
+      body,
+      recipients,
+      status: "Pending",
+    });
+
+    try {
+      await transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: recipients,
+        subject: subject,
+        text: body,
+      });
+
+      emailRecord.status = "Sent";
+      await emailRecord.save();
+
+      res.status(200).json({
+        success: true,
+        message: "Emails sent successfully!",
+      });
+    } catch (mailError) {
+      emailRecord.status = "Failed";
+      await emailRecord.save();
+
+      res.status(500).json({
+        success: false,
+        message: "Failed to send emails",
+      });
+    }
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const getEmailHistory = async (req, res) => {
+  try {
+    const emails = await Email.find().sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      emails,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
