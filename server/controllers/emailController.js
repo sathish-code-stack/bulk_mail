@@ -39,12 +39,14 @@ export const sendEmail = async (req, res) => {
         message: "Emails sent successfully!",
       });
     } catch (mailError) {
+      console.error("Nodemailer Error:", mailError);
+
       emailRecord.status = "Failed";
       await emailRecord.save();
 
       res.status(500).json({
         success: false,
-        message: "Failed to send emails",
+        message: mailError.message,
       });
     }
   } catch (error) {
